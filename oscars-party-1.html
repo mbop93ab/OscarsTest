@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oscars Prediction Party 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8c97a;
+            --gold-dim: #7a6330;
+            --bg: #0a0a0f;
+            --surface: #13131a;
+            --surface2: #1c1c26;
+            --border: rgba(201,168,76,0.2);
+            --text: #e8e4d8;
+            --text-dim: #888;
+            --red: #9b2335;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 0 0 60px;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201,168,76,0.07) 0%, transparent 70%),
+                repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,0.03) 79px, rgba(201,168,76,0.03) 80px),
+                repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,0.03) 79px, rgba(201,168,76,0.03) 80px);
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 48px 20px 36px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(201,168,76,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .oscar-icon {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 20px rgba(201,168,76,0.5));
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: var(--gold);
+            letter-spacing: 0.04em;
+            line-height: 1.1;
+            text-shadow: 0 0 40px rgba(201,168,76,0.3);
+        }
+        .subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-top: 8px;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            gap: 0;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 24px 20px 0;
+        }
+        .nav-btn {
+            flex: 1;
+            padding: 12px 16px;
+            background: var(--surface);
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-btn:first-child { border-radius: 4px 0 0 4px; }
+        .nav-btn:last-child { border-radius: 0 4px 4px 0; }
+        .nav-btn:not(:last-child) { border-right: none; }
+        .nav-btn.active {
+            background: var(--gold);
+            color: #000;
+            border-color: var(--gold);
+        }
+        .nav-btn:not(.active):hover {
+            background: var(--surface2);
+            color: var(--text);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 24px 20px 0;
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* CARD */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* PLAYER COUNT BADGE */
+        .player-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .player-count .dot {
+            width: 7px; height: 7px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* FORM INPUTS */
+        .field-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        input[type="text"].error { border-color: var(--red); }
+
+        /* CATEGORY FIELDSETS */
+        fieldset {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+        fieldset.has-selection { border-color: rgba(201,168,76,0.45); }
+        fieldset.missing {
+            border-color: rgba(155,35,53,0.7);
+            animation: shake 0.3s ease;
+        }
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        legend {
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            padding: 0 8px;
+        }
+        label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            transition: background 0.15s;
+            line-height: 1.4;
+        }
+        label:hover { background: rgba(201,168,76,0.06); }
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 16px; height: 16px;
+            border: 2px solid var(--gold-dim);
+            border-radius: 50%;
+            margin-right: 12px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+        input[type="radio"]:checked {
+            border-color: var(--gold);
+            background: var(--gold);
+            box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--gold);
+        }
+
+        /* PROGRESS BAR */
+        .progress-wrap {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--bg);
+            padding: 10px 0;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .progress-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .progress-bar-bg {
+            height: 4px;
+            background: var(--surface2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 24px;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 10px;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #000;
+        }
+        .btn-gold:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+        .btn-danger {
+            background: transparent;
+            color: #c0392b;
+            border: 1px solid rgba(192,57,43,0.3);
+            margin-top: 20px;
+        }
+        .btn-danger:hover { background: rgba(192,57,43,0.1); }
+
+        /* TOAST */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1a3a1a;
+            border: 1px solid #2e7d32;
+            color: #81c784;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            transition: transform 0.3s ease;
+            z-index: 100;
+            white-space: nowrap;
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* LEADERBOARD */
+        .leaderboard-list { list-style: none; margin-top: 16px; }
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--surface2);
+            padding: 14px 18px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.4s ease both;
+        }
+        .leaderboard-item:nth-child(1) { border-color: rgba(201,168,76,0.5); background: rgba(201,168,76,0.08); }
+        .leaderboard-item:nth-child(2) { border-color: rgba(192,192,192,0.35); }
+        .leaderboard-item:nth-child(3) { border-color: rgba(176,141,87,0.35); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .medal { font-size: 1.4rem; width: 28px; text-align: center; }
+        .rank-num { font-size: 0.8rem; color: var(--text-dim); width: 28px; text-align: center; }
+        .lb-name { flex: 1; font-family: 'Playfair Display', serif; font-size: 1.05rem; }
+        .lb-score {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .lb-score span { font-size: 0.75rem; color: var(--text-dim); font-weight: 400; }
+        .lb-total { font-size: 0.72rem; color: var(--text-dim); }
+
+        /* PLAYERS SUBMITTED LIST */
+        .submitted-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .submitted-pill {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* DIVIDER */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        /* SCROLL TO TOP */
+        #scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--gold);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 50;
+        }
+        #scroll-top:hover { background: var(--surface2); }
+        #scroll-top.visible { display: flex; }
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="oscar-icon">🏆</span>
+    <h1>Oscars Prediction Party</h1>
+    <p class="subtitle">2026 Academy Awards &nbsp;·&nbsp; Pick Your Winners</p>
+</header>
+
+<nav>
+    <button class="nav-btn active" onclick="showSection('player')">Submit Picks</button>
+    <button class="nav-btn" onclick="showSection('host')">Host Panel</button>
+    <button class="nav-btn" onclick="showSection('leaderboard')">Leaderboard</button>
+</nav>
+
+<main>
+
+    <!-- PLAYER SECTION -->
+    <div id="section-player" class="section active">
+        <div class="card" style="margin-top:16px;">
+            <h2 class="card-title">Enter Your Picks</h2>
+            <p class="card-desc">Pass the device around — each person enters their name, makes their selections, and hits Save. You can come back and add more players anytime.</p>
+            <div class="player-count">
+                <span class="dot"></span>
+                <span id="player-count-label">0 players submitted</span>
+            </div>
+            <div id="submitted-pills" class="submitted-list"></div>
+            <label class="field-label" for="playerName">Your Name</label>
+            <input type="text" id="playerName" placeholder="e.g., Jane Doe" autocomplete="off">
+            <div class="progress-wrap">
+                <div class="progress-label">Picks: <span id="progress-text">0 / 24</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+            </div>
+            <div id="player-form-container"></div>
+            <button class="btn btn-gold" onclick="submitPlayerPicks()">Save My Picks</button>
+        </div>
+    </div>
+
+    <!-- HOST SECTION -->
+    <div id="section-host" class="section">
+        <div class="card" style="margin-top:16px;">
+            <h2 class="card-title">Host Panel</h2>
+            <p class="card-desc">As winners are announced, select them below. Hit "Tally Scores" to calculate and reveal the leaderboard.</p>
+            <div id="host-form-container"></div>
+            <button class="btn btn-gold" onclick="tallyScores()">Tally Scores & Reveal Leaderboard</button>
+            <div class="divider"></div>
+            <button class="btn btn-danger" onclick="resetGame()">⚠️ Reset All Data (New Game)</button>
+        </div>
+    </div>
+
+    <!-- LEADERBOARD SECTION -->
+    <div id="section-leaderboard" class="section">
+        <div class="card" style="margin-top:16px;">
+            <h2 class="card-title">Leaderboard</h2>
+            <p class="card-desc" id="lb-desc">Scores will appear here after the host tallies results.</p>
+            <ul class="leaderboard-list" id="leaderboard-list"></ul>
+        </div>
+    </div>
+
+</main>
+
+<div id="toast"></div>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    const STORAGE_KEY = 'oscars2026';
+
+    const categories = [
+        { title: "Best Picture", nominees: ["Bugonia", "F1", "Frankenstein", "Hamnet", "Marty Supreme", "One Battle After Another", "The Secret Agent", "Sentimental Value", "Sinners", "Train Dreams"] },
+        { title: "Directing", nominees: ["Chloé Zhao, Hamnet", "Josh Safdie, Marty Supreme", "Paul Thomas Anderson, One Battle After Another", "Joachim Trier, Sentimental Value", "Ryan Coogler, Sinners"] },
+        { title: "Actor in a Leading Role", nominees: ["Timothée Chalamet, Marty Supreme", "Leonardo DiCaprio, One Battle After Another", "Ethan Hawke, Blue Moon", "Michael B. Jordan, Sinners", "Wagner Moura, The Secret Agent"] },
+        { title: "Actress in a Leading Role", nominees: ["Jessie Buckley, Hamnet", "Rose Byrne, If I Had Legs I'd Kick You", "Kate Hudson, Song Sung Blue", "Renate Reinsve, Sentimental Value", "Emma Stone, Bugonia"] },
+        { title: "Actress in a Supporting Role", nominees: ["Elle Fanning, Sentimental Value", "Inga Ibsdotter Lilleaas, Sentimental Value", "Amy Madigan, Weapons", "Wunmi Mosaku, Sinners", "Teyana Taylor, One Battle After Another"] },
+        { title: "Actor in a Supporting Role", nominees: ["Benicio del Toro, One Battle After Another", "Jacob Elordi, Frankenstein", "Delroy Lindo, Sinners", "Sean Penn, One Battle After Another", "Stellan Skarsgård, Sentimental Value"] },
+        { title: "Writing (Adapted Screenplay)", nominees: ["Bugonia", "Frankenstein", "Hamnet", "One Battle After Another", "Train Dreams"] },
+        { title: "Writing (Original Screenplay)", nominees: ["Blue Moon", "It Was Just an Accident", "Marty Supreme", "Sentimental Value", "Sinners"] },
+        { title: "Makeup and Hairstyling", nominees: ["Frankenstein", "Kokuho", "Sinners", "The Smashing Machine", "The Ugly Stepsister"] },
+        { title: "Music (Original Score)", nominees: ["Bugonia", "Frankenstein", "Hamnet", "One Battle After Another", "Sinners"] },
+        { title: "Live Action Short Film", nominees: ["Butcher's Stain", "A Friend of Dorothy", "Jane Austen's Period Drama", "The Singers", "Two People Exchanging Saliva"] },
+        { title: "Animated Short Film", nominees: ["Butterfly", "Forevergreen", "The Girl Who Cried Pearls", "Retirement Plan", "The Three Sisters"] },
+        { title: "Casting", nominees: ["Hamnet", "Marty Supreme", "One Battle After Another", "The Secret Agent", "Sinners"] },
+        { title: "Costume Design", nominees: ["Avatar: Fire and Ash", "Frankenstein", "Hamnet", "Marty Supreme", "Sinners"] },
+        { title: "Music (Original Song)", nominees: ['"Dear Me" from Diane Warren: Relentless', '"Golden" from KPop Demon Hunters', '"I Lied to You" from Sinners', '"Sweet Dreams of Joy" from Viva Verdi!', '"Train Dreams" from Train Dreams'] },
+        { title: "Documentary Feature Film", nominees: ["The Alabama Solution", "Come See Me in the Good Light", "Cutting Through Rocks", "Mr. Nobody Against Putin", "The Perfect Neighbor"] },
+        { title: "Documentary Short Film", nominees: ["All the Empty Rooms", "Armed Only With a Camera: The Life and Death of Brent Renaud", "Children No More: 'Were and Are Gone'", "The Devil Is Busy", "Perfectly a Strangeness"] },
+        { title: "International Feature Film", nominees: ["The Secret Agent, Brazil", "It Was Just an Accident, France", "Sentimental Value, Norway", "Sirāt, Spain", "The Voice of Hind Rajab, Tunisia"] },
+        { title: "Animated Feature Film", nominees: ["Arco", "Elio", "KPop Demon Hunters", "Little Amélie or The Character of Rain", "Zootopia 2"] },
+        { title: "Production Design", nominees: ["Frankenstein", "Hamnet", "Marty Supreme", "One Battle After Another", "Sinners"] },
+        { title: "Film Editing", nominees: ["F1", "Marty Supreme", "One Battle After Another", "Sentimental Value", "Sinners"] },
+        { title: "Sound", nominees: ["F1", "Frankenstein", "One Battle After Another", "Sinners", "Sirāt"] },
+        { title: "Visual Effects", nominees: ["Avatar: Fire and Ash", "F1", "Jurassic World Rebirth", "The Lost Bus", "Sinners"] },
+        { title: "Cinematography", nominees: ["Frankenstein", "Marty Supreme", "One Battle After Another", "Sinners", "Train Dreams"] }
+    ];
+
+    // --- STATE ---
+    function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { players: [], lastTally: null }; }
+        catch { return { players: [], lastTally: null }; }
+    }
+    function saveState(state) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let state = loadState();
+
+    // --- RENDER FORMS ---
+    function renderForm(containerId, prefix) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        categories.forEach((cat, index) => {
+            const fieldset = document.createElement('fieldset');
+            const legend = document.createElement('legend');
+            legend.innerText = cat.title;
+            fieldset.appendChild(legend);
+            cat.nominees.forEach((nominee, nIndex) => {
+                const id = `${prefix}-cat${index}-nom${nIndex}`;
+                const label = document.createElement('label');
+                label.setAttribute('for', id);
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `${prefix}-cat${index}`;
+                input.id = id;
+                input.value = nominee;
+                if (prefix === 'player') {
+                    input.addEventListener('change', updateProgress);
+                }
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(nominee));
+                fieldset.appendChild(label);
+            });
+            container.appendChild(fieldset);
+        });
+    }
+
+    // --- PROGRESS BAR (player form) ---
+    function updateProgress() {
+        let count = 0;
+        categories.forEach((_, i) => {
+            if (document.querySelector(`input[name="player-cat${i}"]:checked`)) count++;
+        });
+        const pct = Math.round((count / categories.length) * 100);
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-text').textContent = `${count} / ${categories.length}`;
+    }
+
+    // --- SUBMIT PLAYER PICKS ---
+    function submitPlayerPicks() {
+        const nameInput = document.getElementById('playerName');
+        const name = nameInput.value.trim();
+
+        if (!name) {
+            nameInput.classList.add('error');
+            nameInput.focus();
+            setTimeout(() => nameInput.classList.remove('error'), 1500);
+            showToast('Please enter your name first!');
+            return;
+        }
+
+        let picks = {};
+        let missedFields = [];
+        categories.forEach((cat, index) => {
+            const selected = document.querySelector(`input[name="player-cat${index}"]:checked`);
+            if (selected) {
+                picks[cat.title] = selected.value;
+            } else {
+                missedFields.push(index);
+            }
+        });
+
+        if (missedFields.length > 0) {
+            const confirmSubmit = confirm(`You missed ${missedFields.length} categories. Submit anyway?`);
+            if (!confirmSubmit) {
+                // Highlight missing
+                missedFields.forEach(i => {
+                    const fs = document.querySelectorAll('#player-form-container fieldset')[i];
+                    if (fs) {
+                        fs.classList.add('missing');
+                        setTimeout(() => fs.classList.remove('missing'), 1500);
+                    }
+                });
+                return;
+            }
+        }
+
+        // Check for duplicate name
+        const existing = state.players.findIndex(p => p.name.toLowerCase() === name.toLowerCase());
+        if (existing >= 0) {
+            if (!confirm(`"${name}" already submitted. Overwrite their picks?`)) return;
+            state.players[existing].picks = picks;
+        } else {
+            state.players.push({ name, picks });
+        }
+
+        saveState(state);
+        updatePlayerCount();
+
+        nameInput.value = '';
+        document.querySelectorAll('#player-form-container input[type="radio"]').forEach(r => r.checked = false);
+        document.querySelectorAll('#player-form-container fieldset').forEach(fs => fs.classList.remove('has-selection'));
+        updateProgress();
+        showToast(`✓ Picks saved for ${name}!`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updatePlayerCount() {
+        const n = state.players.length;
+        document.getElementById('player-count-label').textContent = `${n} player${n !== 1 ? 's' : ''} submitted`;
+        const pills = document.getElementById('submitted-pills');
+        pills.innerHTML = state.players.map(p => `<span class="submitted-pill">${p.name}</span>`).join('');
+    }
+
+    // --- TALLY ---
+    function tallyScores() {
+        let actualWinners = {};
+        let tallied = 0;
+        categories.forEach((cat, index) => {
+            const selected = document.querySelector(`input[name="host-cat${index}"]:checked`);
+            if (selected) { actualWinners[cat.title] = selected.value; tallied++; }
+        });
+
+        if (tallied === 0) { showToast('Select at least one winner first!'); return; }
+        if (state.players.length === 0) { showToast('No players have submitted picks yet.'); return; }
+
+        state.players.forEach(player => {
+            player.score = 0;
+            for (let category in actualWinners) {
+                if (player.picks[category] === actualWinners[category]) player.score++;
+            }
+        });
+        state.players.sort((a, b) => b.score - a.score);
+        state.lastTally = { winners: actualWinners, tallied };
+        saveState(state);
+
+        renderLeaderboard(tallied);
+        showSection('leaderboard');
+        showToast('Scores tallied! 🏆');
+    }
+
+    function renderLeaderboard(tallied) {
+        const list = document.getElementById('leaderboard-list');
+        const medals = ['🥇', '🥈', '🥉'];
+        list.innerHTML = '';
+
+        if (state.players.length === 0) {
+            document.getElementById('lb-desc').textContent = 'No players yet.';
+            return;
+        }
+
+        const total = tallied || (state.lastTally ? state.lastTally.tallied : 0);
+        document.getElementById('lb-desc').textContent =
+            `${state.players.length} players · ${total} categories tallied`;
+
+        state.players.forEach((player, i) => {
+            const li = document.createElement('li');
+            li.className = 'leaderboard-item';
+            li.style.animationDelay = `${i * 0.06}s`;
+            const medal = i < 3 ? `<span class="medal">${medals[i]}</span>` : `<span class="rank-num">${i + 1}</span>`;
+            li.innerHTML = `
+                ${medal}
+                <span class="lb-name">${player.name}</span>
+                <span class="lb-score">${player.score ?? '–'} <span>/ ${total} pts</span></span>
+            `;
+            list.appendChild(li);
+        });
+    }
+
+    // --- RESET ---
+    function resetGame() {
+        if (!confirm('This will delete ALL player picks and scores. Are you sure?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state = { players: [], lastTally: null };
+        updatePlayerCount();
+        document.getElementById('leaderboard-list').innerHTML = '';
+        document.getElementById('lb-desc').textContent = 'Scores will appear here after the host tallies results.';
+        showToast('Game reset. Fresh start!');
+        showSection('player');
+    }
+
+    // --- NAV ---
+    function showSection(name) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(`section-${name}`).classList.add('active');
+        const btns = document.querySelectorAll('.nav-btn');
+        const idx = ['player','host','leaderboard'].indexOf(name);
+        if (btns[idx]) btns[idx].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (name === 'leaderboard' && state.lastTally) renderLeaderboard();
+    }
+
+    // --- TOAST ---
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // --- SCROLL TO TOP BUTTON ---
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('scroll-top');
+        btn.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // Highlight fieldset when a pick is made
+    document.addEventListener('change', e => {
+        if (e.target.type === 'radio' && e.target.name.startsWith('player-')) {
+            e.target.closest('fieldset').classList.add('has-selection');
+        }
+    });
+
+    // --- INIT ---
+    window.onload = () => {
+        renderForm('player-form-container', 'player');
+        renderForm('host-form-container', 'host');
+        updatePlayerCount();
+        if (state.lastTally) renderLeaderboard();
+    };
+</script>
+</body>
+</html>
